@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+
+Bike Management |
+SS BIKES RENTALS
+
+</title>
+
+<link
+rel="stylesheet"
+href="css/style.css">
+
+<link
+rel="manifest"
+href="manifest.json">
+
+</head>
+
+<body>
+
+<div class="background-overlay"></div>
+
+<!-- ==========================
+NAVBAR
+========================== -->
+
+<nav class="navbar glass-card">
+
+<div class="logo">
+
+SS BIKES RENTALS
+
+</div>
+
+<ul>
+
+<li>
+<a href="dashboard.html">
+Dashboard
+</a>
+</li>
+
+<li>
+<a href="booking.html">
+Booking
+</a>
+</li>
+
+<li>
+<a
+href="bikes.html"
+class="active">
+Bikes
+</a>
+</li>
+
+<li>
+<a href="customers.html">
+Customers
+</a>
+</li>
+
+<li>
+<a href="invoice-search.html">
+Invoices
+</a>
+</li>
+
+<li>
+<a href="earnings.html">
+Earnings
+</a>
+</li>
+
+<li>
+<a href="alerts.html">
+Alerts
+<span
+id="alertBadge"
+class="alert-badge">
+0
+</span>
+</a>
+</li>
+
+<li>
+<a href="blacklist.html">
+Blacklist
+</a>
+</li>
+
+<li>
+<a href="settings.html">
+Settings
+</a>
+</li>
+
+</ul>
+
+<button
+id="logoutBtn"
+class="secondary-btn">
+
+Logout
+
+</button>
+
+</nav>
+
+<!-- ==========================
+PAGE CONTAINER
+========================== -->
+
+<div class="page-container">
+
+<h1>
+
+Bike Management
+
+</h1>
+
+<br>
+
+<!-- ==========================
+ADD BIKE FORM
+========================== -->
+
+<div class="glass-card bike-form">
+
+<h2>
+
+Add / Edit Bike
+
+</h2>
+
+<form
+id="bikeForm">
+
+<div
+class="bike-form-grid">
+
+<div
+class="input-group">
+
+<label>
+
+Bike Number
+
+</label>
+
+<input
+type="text"
+id="bikeNumber"
+required>
+
+</div>
+
+<div
+class="input-group">
+
+<label>
+
+Bike Name
+
+</label>
+
+<input
+type="text"
+id="bikeName"
+required>
+
+</div>
+
+<div
+class="input-group">
+
+<label>
+
+Bike Brand
+
+</label>
+
+<input
+type="text"
+id="bikeBrand"
+required>
+
+</div>
+
+<div
+class="input-group">
+
+<label>
+
+Bike Type
+
+</label>
+
+<input
+type="text"
+id="bikeType">
+
+</div>
+
+<div
+class="input-group">
+
+<label>
+
+Gear Type
+
+</label>
+
+<select
+id="gearType">
+
+<option value="Gear">
+Gear
+</option>
+
+<option value="Non-Gear">
+Non-Gear
+</option>
+
+</select>
+
+</div>
+
+<div
+class="input-group">
+
+<label>
+
+Bike Colour
+
+</label>
+
+<input
+type="text"
+id="bikeColour">
+
+</div>
+
+<div
+class="input-group">
+
+<label>
+
+RC Number
+
+</label>
+
+<input
+type="text"
+id="rcNumber"
+required>
+
+</div>
+
+<div
+class="input-group">
+
+<label>
+
+Insurance Number
+
+</label>
+
+<input
+type="text"
+id="insuranceNumber">
+
+</div>
+
+</div>
+
+<!-- ==========================
+BIKE IMAGE
+========================== -->
+
+<div
+class="input-group">
+
+<label>
+
+Bike Image
+
+</label>
+
+<input
+type="file"
+id="bikeImage"
+accept="image/*">
+
+</div>
+
+<div
+class="image-preview">
+
+<img
+id="bikePreview"
+src="assets/images/default-bike.jpg"
+alt="Bike Preview">
+
+</div>
+
+<!-- ==========================
+STATUS
+========================== -->
+
+<div
+class="input-group">
+
+<label>
+
+Status
+
+</label>
+
+<select
+id="bikeStatus">
+
+<option value="Available">
+
+Available
+
+</option>
+
+<option value="Booked">
+
+Booked
+
+</option>
+
+<option value="Service">
+
+Service
+
+</option>
+
+</select>
+
+</div>
+
+<br>
+
+<input
+type="hidden"
+id="bikeId">
+
+<button
+type="submit"
+class="primary-btn">
+
+Save Bike
+
+</button>
+
+</form>
+
+</div>
+
+<!-- ==========================
+SEARCH & FILTER
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+Search & Filter Bikes
+
+</h2>
+
+<div
+class="bike-form-grid">
+
+<div
+class="input-group">
+
+<label>
+
+Search
+
+</label>
+
+<input
+type="text"
+id="searchBike"
+placeholder="Bike Number, Name, RC...">
+
+</div>
+
+<div
+class="input-group">
+
+<label>
+
+Status Filter
+
+</label>
+
+<select
+id="statusFilter">
+
+<option value="">
+
+All Bikes
+
+</option>
+
+<option value="Available">
+
+Available
+
+</option>
+
+<option value="Booked">
+
+Booked
+
+</option>
+
+<option value="Service">
+
+Service
+
+</option>
+
+</select>
+
+</div>
+
+<div
+class="input-group">
+
+<label>
+
+Gear Filter
+
+</label>
+
+<select
+id="gearFilter">
+
+<option value="">
+
+All Types
+
+</option>
+
+<option value="Gear">
+
+Gear
+
+</option>
+
+<option value="Non-Gear">
+
+Non-Gear
+
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+BIKE AVAILABILITY BOARD
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+Bike Availability Board
+
+</h2>
+
+<div
+id="availabilityBoard"
+class="stats-grid">
+
+</div>
+
+</div>
+
+<!-- ==========================
+BIKES TABLE
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+Bike List
+
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+Image
+</th>
+
+<th>
+Bike No
+</th>
+
+<th>
+Name
+</th>
+
+<th>
+Brand
+</th>
+
+<th>
+Type
+</th>
+
+<th>
+RC Number
+</th>
+
+<th>
+Status
+</th>
+
+<th>
+Actions
+</th>
+
+</tr>
+
+</thead>
+
+<tbody
+id="bikeTableBody">
+
+<tr>
+
+<td
+colspan="8">
+
+No Bikes Found
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- ==========================
+BACKGROUND MUSIC
+========================== -->
+
+<audio
+id="backgroundMusic"
+loop>
+
+<source
+src="assets/music/background.mp3"
+type="audio/mpeg">
+
+</audio>
+
+<!-- ==========================
+DEVELOPER FOOTER
+========================== -->
+
+<footer>
+
+<div
+id="developerFooter"
+class="developer-footer">
+
+DVM Chowdary
+
+</div>
+
+</footer>
+
+<!-- ==========================
+DEVELOPER MODAL
+========================== -->
+
+<div
+id="developerModal"
+class="modal">
+
+<div
+class="modal-card glass-card">
+
+<button
+id="closeDeveloperModal"
+class="close-btn">
+
+✕
+
+</button>
+
+<div
+class="profile-section">
+
+<img
+src="assets/images/dvm-profile.jpg"
+class="developer-image"
+alt="Developer">
+
+<h2>
+
+Manikanta Dondapati
+
+</h2>
+
+<p>
+
+Senior Consultant Developer
+
+</p>
+
+<br>
+
+<a
+href="tel:8333033390"
+class="primary-btn">
+
+Call
+
+</a>
+
+<br><br>
+
+<a
+href="https://wa.me/918333033390"
+target="_blank"
+class="primary-btn">
+
+WhatsApp
+
+</a>
+
+<br><br>
+
+<a
+href="mailto:dondapatimanikanta@yahoo.com"
+class="primary-btn">
+
+Email
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+VERSION
+========================== -->
+
+<div
+class="app-version">
+
+Version 1.0.0
+
+</div>
+
+<!-- ==========================
+CORE SCRIPTS
+========================== -->
+
+<script src="js/db.js"></script>
+
+<script src="js/auth.js"></script>
+
+<script src="js/app.js"></script>
+
+<script src="js/bikes.js"></script>
+
+<!-- ==========================
+SERVICE WORKER
+========================== -->
+
+<script>
+
+if(
+"serviceWorker" in navigator
+){
+
+window.addEventListener(
+"load",
+()=>{
+
+navigator.serviceWorker
+.register(
+"./service-worker.js"
+)
+.then(()=>{
+
+console.log(
+"Bike Page SW Registered"
+);
+
+})
+.catch(err=>{
+
+console.error(
+err
+);
+
+});
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>

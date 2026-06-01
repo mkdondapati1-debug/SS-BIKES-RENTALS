@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+
+Settings |
+SS BIKES RENTALS
+
+</title>
+
+<link
+rel="stylesheet"
+href="css/style.css">
+
+<link
+rel="manifest"
+href="manifest.json">
+
+</head>
+
+<body>
+
+<div class="background-overlay"></div>
+
+<!-- ==========================
+NAVIGATION
+========================== -->
+
+<nav class="navbar glass-card">
+
+<div class="logo">
+
+SS BIKES RENTALS
+
+</div>
+
+<ul>
+
+<li><a href="dashboard.html">Dashboard</a></li>
+
+<li><a href="booking.html">Booking</a></li>
+
+<li><a href="bikes.html">Bikes</a></li>
+
+<li><a href="customers.html">Customers</a></li>
+
+<li><a href="invoice-search.html">Invoices</a></li>
+
+<li><a href="earnings.html">Earnings</a></li>
+
+<li>
+<a href="alerts.html">
+
+Alerts
+
+<span
+id="alertBadge"
+class="alert-badge">
+
+0
+
+</span>
+
+</a>
+
+</li>
+
+<li><a href="blacklist.html">Blacklist</a></li>
+
+<li>
+<a
+href="settings.html"
+class="active">
+
+Settings
+
+</a>
+</li>
+
+</ul>
+
+<button
+id="logoutBtn"
+class="secondary-btn">
+
+Logout
+
+</button>
+
+</nav>
+
+<!-- ==========================
+PAGE CONTAINER
+========================== -->
+
+<div class="page-container">
+
+<h1>
+
+System Settings
+
+</h1>
+
+<br>
+
+<!-- ==========================
+PRICING SETTINGS
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+Rental Pricing Settings
+
+</h2>
+
+<form
+id="pricingForm">
+
+<div
+class="bike-form-grid">
+
+<div
+class="input-group">
+
+<label>
+
+Hourly Rate (₹)
+
+</label>
+
+<input
+type="number"
+id="hourlyRate"
+required>
+
+</div>
+
+<div
+class="input-group">
+
+<label>
+
+Gear Bike Daily Rate (₹)
+
+</label>
+
+<input
+type="number"
+id="gearBikeRate"
+required>
+
+</div>
+
+<div
+class="input-group">
+
+<label>
+
+Non-Gear Daily Rate (₹)
+
+</label>
+
+<input
+type="number"
+id="nonGearBikeRate"
+required>
+
+</div>
+
+<div
+class="input-group">
+
+<label>
+
+Late Charge Per Hour (₹)
+
+</label>
+
+<input
+type="number"
+id="lateChargePerHour"
+required>
+
+</div>
+
+</div>
+
+<button
+type="submit"
+class="primary-btn">
+
+💾 Save Pricing
+
+</button>
+
+</form>
+
+</div>
+
+<!-- ==========================
+PASSWORD SETTINGS
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+Password Settings
+
+</h2>
+
+<form
+id="passwordForm">
+
+<div
+class="bike-form-grid">
+
+<div
+class="input-group">
+
+<label>
+
+Current Password
+
+</label>
+
+<input
+type="password"
+id="currentPassword">
+
+</div>
+
+<div
+class="input-group">
+
+<label>
+
+New Password
+
+</label>
+
+<input
+type="password"
+id="newPassword">
+
+</div>
+
+<div
+class="input-group">
+
+<label>
+
+Confirm Password
+
+</label>
+
+<input
+type="password"
+id="confirmPassword">
+
+</div>
+
+</div>
+
+<button
+type="submit"
+class="primary-btn">
+
+🔐 Change Password
+
+</button>
+
+</form>
+
+</div>
+
+<!-- ==========================
+THEME SETTINGS
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+Theme Settings
+
+</h2>
+
+<div
+class="stats-grid">
+
+<button
+id="darkThemeBtn"
+class="primary-btn">
+
+🌙 Dark Theme
+
+</button>
+
+<button
+id="lightThemeBtn"
+class="primary-btn">
+
+☀ Light Theme
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ==========================
+MUSIC SETTINGS
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+Background Music
+
+</h2>
+
+<div
+class="stats-grid">
+
+<button
+id="playMusicBtn"
+class="primary-btn">
+
+▶ Play Music
+
+</button>
+
+<button
+id="pauseMusicBtn"
+class="primary-btn">
+
+⏸ Pause Music
+
+</button>
+
+<button
+id="muteMusicBtn"
+class="primary-btn">
+
+🔇 Mute
+
+</button>
+
+<button
+id="unmuteMusicBtn"
+class="primary-btn">
+
+🔊 Unmute
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ==========================
+BACKUP & RESTORE
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+Backup & Restore
+
+</h2>
+
+<div
+class="stats-grid">
+
+<button
+id="exportBackupBtn"
+class="primary-btn">
+
+📤 Export Backup
+
+</button>
+
+<label
+for="importBackupFile"
+class="primary-btn">
+
+📥 Import Backup
+
+</label>
+
+<input
+type="file"
+id="importBackupFile"
+accept=".json"
+style="display:none;">
+
+</div>
+
+</div>
+
+<!-- ==========================
+PWA INSTALL
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+Application Installation
+
+</h2>
+
+<p>
+
+Install SS BIKES RENTALS as a mobile app.
+
+</p>
+
+<br>
+
+<button
+id="installAppBtn"
+class="primary-btn">
+
+📲 Install App
+
+</button>
+
+</div>
+
+<!-- ==========================
+SYSTEM RESET
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+Danger Zone
+
+</h2>
+
+<p>
+
+This will permanently remove all data.
+
+</p>
+
+<br>
+
+<button
+id="resetSystemBtn"
+class="danger-btn">
+
+⚠ Reset Complete System
+
+</button>
+
+</div>
+
+<!-- ==========================
+SYSTEM INFORMATION
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+System Information
+
+</h2>
+
+<div
+class="stats-grid">
+
+<div
+class="glass-card card">
+
+<h3>
+
+Version
+
+</h3>
+
+<h2>
+
+1.0.0
+
+</h2>
+
+</div>
+
+<div
+class="glass-card card">
+
+<h3>
+
+Storage
+
+</h3>
+
+<h2
+id="storageUsage">
+
+Checking...
+
+</h2>
+
+</div>
+
+<div
+class="glass-card card">
+
+<h3>
+
+Database
+
+</h3>
+
+<h2>
+
+IndexedDB
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+BACKGROUND MUSIC
+========================== -->
+
+<audio
+id="backgroundMusic"
+loop>
+
+<source
+src="assets/music/background.mp3"
+type="audio/mpeg">
+
+</audio>
+
+<!-- ==========================
+DEVELOPER FOOTER
+========================== -->
+
+<footer>
+
+<div
+id="developerFooter"
+class="developer-footer">
+
+DVM Chowdary
+
+</div>
+
+</footer>
+
+<!-- ==========================
+DEVELOPER MODAL
+========================== -->
+
+<div
+id="developerModal"
+class="modal">
+
+<div
+class="modal-card glass-card">
+
+<button
+id="closeDeveloperModal"
+class="close-btn">
+
+✕
+
+</button>
+
+<div
+class="profile-section">
+
+<img
+src="assets/images/dvm-profile.jpg"
+alt="Developer"
+class="developer-image">
+
+<h2>
+
+Manikanta Dondapati
+
+</h2>
+
+<p>
+
+Senior Consultant Developer
+
+</p>
+
+<br>
+
+<a
+href="tel:8333033390"
+class="primary-btn">
+
+📞 Call
+
+</a>
+
+<br><br>
+
+<a
+href="https://wa.me/918333033390"
+target="_blank"
+class="primary-btn">
+
+💬 WhatsApp
+
+</a>
+
+<br><br>
+
+<a
+href="mailto:dondapatimanikanta@yahoo.com"
+class="primary-btn">
+
+✉ Email
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+VERSION LABEL
+========================== -->
+
+<div
+class="app-version">
+
+Version 1.0.0
+
+</div>
+
+<!-- ==========================
+CORE SCRIPTS
+========================== -->
+
+<script src="js/db.js"></script>
+
+<script src="js/auth.js"></script>
+
+<script src="js/app.js"></script>
+
+<script src="js/settings.js"></script>
+
+<!-- ==========================
+SERVICE WORKER
+========================== -->
+
+<script>
+
+if(
+"serviceWorker" in navigator
+){
+
+window.addEventListener(
+"load",
+()=>{
+
+navigator.serviceWorker
+.register(
+"./service-worker.js"
+)
+.then(()=>{
+
+console.log(
+"Settings Page SW Registered"
+);
+
+})
+.catch(error=>{
+
+console.error(
+error
+);
+
+});
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>

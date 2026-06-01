@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+
+Invoice Search |
+SS BIKES RENTALS
+
+</title>
+
+<link
+rel="stylesheet"
+href="css/style.css">
+
+<link
+rel="manifest"
+href="manifest.json">
+
+</head>
+
+<body>
+
+<div class="background-overlay"></div>
+
+<!-- ==========================
+NAVBAR
+========================== -->
+
+<nav class="navbar glass-card">
+
+<div class="logo">
+
+SS BIKES RENTALS
+
+</div>
+
+<ul>
+
+<li><a href="dashboard.html">Dashboard</a></li>
+
+<li><a href="booking.html">Booking</a></li>
+
+<li><a href="bikes.html">Bikes</a></li>
+
+<li><a href="customers.html">Customers</a></li>
+
+<li>
+<a
+href="invoice-search.html"
+class="active">
+
+Invoices
+
+</a>
+</li>
+
+<li><a href="earnings.html">Earnings</a></li>
+
+<li>
+<a href="alerts.html">
+
+Alerts
+
+<span
+id="alertBadge"
+class="alert-badge">
+
+0
+
+</span>
+
+</a>
+</li>
+
+<li><a href="blacklist.html">Blacklist</a></li>
+
+<li><a href="settings.html">Settings</a></li>
+
+</ul>
+
+<button
+id="logoutBtn"
+class="secondary-btn">
+
+Logout
+
+</button>
+
+</nav>
+
+<!-- ==========================
+PAGE CONTAINER
+========================== -->
+
+<div class="page-container">
+
+<h1>
+
+Invoice Search
+
+</h1>
+
+<br>
+
+<!-- ==========================
+SEARCH PANEL
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+Search Invoice
+
+</h2>
+
+<div
+class="bike-form-grid">
+
+<div
+class="input-group">
+
+<label>
+
+Invoice Number
+
+</label>
+
+<input
+type="text"
+id="invoiceSearch">
+
+</div>
+
+<div
+class="input-group">
+
+<label>
+
+Customer Name
+
+</label>
+
+<input
+type="text"
+id="customerSearch">
+
+</div>
+
+<div
+class="input-group">
+
+<label>
+
+Mobile Number
+
+</label>
+
+<input
+type="text"
+id="mobileSearch">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+SUMMARY CARDS
+========================== -->
+
+<div
+class="stats-grid">
+
+<div
+class="glass-card card">
+
+<h3>
+
+Total Invoices
+
+</h3>
+
+<h1
+id="totalInvoices">
+
+0
+
+</h1>
+
+</div>
+
+<div
+class="glass-card card">
+
+<h3>
+
+Total Revenue
+
+</h3>
+
+<h1
+id="totalRevenue">
+
+₹0
+
+</h1>
+
+</div>
+
+<div
+class="glass-card card">
+
+<h3>
+
+Outstanding
+
+</h3>
+
+<h1
+id="totalOutstanding">
+
+₹0
+
+</h1>
+
+</div>
+
+</div>
+
+<!-- ==========================
+INVOICE TABLE
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+Invoice Records
+
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+Invoice No
+</th>
+
+<th>
+Customer
+</th>
+
+<th>
+Mobile
+</th>
+
+<th>
+Date
+</th>
+
+<th>
+Total
+</th>
+
+<th>
+Balance
+</th>
+
+<th>
+Actions
+</th>
+
+</tr>
+
+</thead>
+
+<tbody
+id="invoiceTableBody">
+
+<tr>
+
+<td colspan="7">
+
+No Invoices Found
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- ==========================
+INVOICE PREVIEW
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+Invoice Preview
+
+</h2>
+
+<div
+id="invoicePreview">
+
+<p>
+
+Select an invoice to preview.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- ==========================
+ACTION BUTTONS INFO
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+Available Actions
+
+</h2>
+
+<div
+class="stats-grid">
+
+<div
+class="card glass-card">
+
+<h3>
+
+👁 View
+
+</h3>
+
+<p>
+
+Open Invoice Details
+
+</p>
+
+</div>
+
+<div
+class="card glass-card">
+
+<h3>
+
+🖨 Reprint
+
+</h3>
+
+<p>
+
+Print Invoice Again
+
+</p>
+
+</div>
+
+<div
+class="card glass-card">
+
+<h3>
+
+📄 PDF
+
+</h3>
+
+<p>
+
+Download Invoice PDF
+
+</p>
+
+</div>
+
+<div
+class="card glass-card">
+
+<h3>
+
+💬 WhatsApp
+
+</h3>
+
+<p>
+
+Send Invoice Link
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+INVOICE ACTION MODAL
+========================== -->
+
+<div
+id="invoiceModal"
+class="modal">
+
+<div
+class="modal-card glass-card">
+
+<button
+id="closeInvoiceModal"
+class="close-btn">
+
+✕
+
+</button>
+
+<h2>
+
+Invoice Actions
+
+</h2>
+
+<br>
+
+<button
+id="viewInvoiceBtn"
+class="primary-btn">
+
+👁 View Invoice
+
+</button>
+
+<br><br>
+
+<button
+id="reprintInvoiceBtn"
+class="primary-btn">
+
+🖨 Reprint Invoice
+
+</button>
+
+<br><br>
+
+<button
+id="pdfInvoiceBtn"
+class="primary-btn">
+
+📄 Download PDF
+
+</button>
+
+<br><br>
+
+<button
+id="whatsappInvoiceBtn"
+class="primary-btn">
+
+💬 WhatsApp Share
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ==========================
+BACKGROUND MUSIC
+========================== -->
+
+<audio
+id="backgroundMusic"
+loop>
+
+<source
+src="assets/music/background.mp3"
+type="audio/mpeg">
+
+</audio>
+
+<!-- ==========================
+DEVELOPER FOOTER
+========================== -->
+
+<footer>
+
+<div
+id="developerFooter"
+class="developer-footer">
+
+DVM Chowdary
+
+</div>
+
+</footer>
+
+<!-- ==========================
+DEVELOPER MODAL
+========================== -->
+
+<div
+id="developerModal"
+class="modal">
+
+<div
+class="modal-card glass-card">
+
+<button
+id="closeDeveloperModal"
+class="close-btn">
+
+✕
+
+</button>
+
+<div
+class="profile-section">
+
+<img
+src="assets/images/dvm-profile.jpg"
+alt="Developer"
+class="developer-image">
+
+<h2>
+
+Manikanta Dondapati
+
+</h2>
+
+<p>
+
+Senior Consultant Developer
+
+</p>
+
+<br>
+
+<a
+href="tel:8333033390"
+class="primary-btn">
+
+📞 Call
+
+</a>
+
+<br><br>
+
+<a
+href="https://wa.me/918333033390"
+target="_blank"
+class="primary-btn">
+
+💬 WhatsApp
+
+</a>
+
+<br><br>
+
+<a
+href="mailto:dondapatimanikanta@yahoo.com"
+class="primary-btn">
+
+✉ Email
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+VERSION LABEL
+========================== -->
+
+<div
+class="app-version">
+
+Version 1.0.0
+
+</div>
+
+<!-- ==========================
+CORE SCRIPTS
+========================== -->
+
+<script src="js/db.js"></script>
+
+<script src="js/auth.js"></script>
+
+<script src="js/app.js"></script>
+
+<script src="js/invoice-search.js"></script>
+
+<!-- ==========================
+SERVICE WORKER
+========================== -->
+
+<script>
+
+if(
+"serviceWorker" in navigator
+){
+
+window.addEventListener(
+"load",
+()=>{
+
+navigator.serviceWorker
+.register(
+"./service-worker.js"
+)
+.then(()=>{
+
+console.log(
+"Invoice Search SW Registered"
+);
+
+})
+.catch(error=>{
+
+console.error(
+error
+);
+
+});
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>

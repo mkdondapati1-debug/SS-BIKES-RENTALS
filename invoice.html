@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+
+Invoice |
+SS BIKES RENTALS
+
+</title>
+
+<link
+rel="stylesheet"
+href="css/style.css">
+
+<link
+rel="manifest"
+href="manifest.json">
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="background-overlay"></div>
+
+<!-- ==========================
+NAVBAR
+========================== -->
+
+<nav class="navbar glass-card">
+
+<div class="logo">
+
+SS BIKES RENTALS
+
+</div>
+
+<ul>
+
+<li>
+<a href="dashboard.html">
+Dashboard
+</a>
+</li>
+
+<li>
+<a href="booking.html">
+Booking
+</a>
+</li>
+
+<li>
+<a href="bikes.html">
+Bikes
+</a>
+</li>
+
+<li>
+<a href="customers.html">
+Customers
+</a>
+</li>
+
+<li>
+<a
+href="invoice.html"
+class="active">
+Invoice
+</a>
+</li>
+
+<li>
+<a href="earnings.html">
+Earnings
+</a>
+</li>
+
+<li>
+<a href="alerts.html">
+Alerts
+<span
+id="alertBadge"
+class="alert-badge">
+0
+</span>
+</a>
+</li>
+
+<li>
+<a href="settings.html">
+Settings
+</a>
+</li>
+
+</ul>
+
+<button
+id="logoutBtn"
+class="secondary-btn">
+
+Logout
+
+</button>
+
+</nav>
+
+<!-- ==========================
+INVOICE CONTAINER
+========================== -->
+
+<div
+id="invoiceContainer"
+class="invoice-container">
+
+<!-- ==========================
+HEADER
+========================== -->
+
+<div
+class="invoice-header">
+
+<div>
+
+<h1
+class="invoice-title">
+
+SS BIKES RENTALS
+
+</h1>
+
+<p>
+
+Back side, Bus stand
+
+</p>
+
+<p>
+
+13-6-759/H .6 PSR Complex
+
+</p>
+
+<p>
+
+Near Saravana Bhavan
+
+</p>
+
+<p>
+
+Tirupati,
+Andhra Pradesh 517501
+
+</p>
+
+<p>
+
+Contact:
+7799699925
+
+</p>
+
+</div>
+
+<div>
+
+<h3>
+
+Invoice Number
+
+</h3>
+
+<h2
+id="invoiceNumber">
+
+SSBIKES-000001
+
+</h2>
+
+<p
+id="invoiceDate">
+
+Date
+
+</p>
+
+</div>
+
+</div>
+
+<!-- ==========================
+CUSTOMER DETAILS
+========================== -->
+
+<div
+class="invoice-section">
+
+<h3>
+
+Customer Details
+
+</h3>
+
+<table
+class="invoice-table">
+
+<tr>
+
+<td>
+
+Name
+
+</td>
+
+<td
+id="customerName">
+
+-
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Mobile
+
+</td>
+
+<td
+id="customerMobile">
+
+-
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Alternative Number
+
+</td>
+
+<td
+id="customerAltMobile">
+
+-
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Address
+
+</td>
+
+<td
+id="customerAddress">
+
+-
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Aadhaar Number
+
+</td>
+
+<td
+id="customerAadhaar">
+
+-
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Driving License
+
+</td>
+
+<td
+id="customerLicense">
+
+-
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<!-- ==========================
+BIKE DETAILS
+========================== -->
+
+<div
+class="invoice-section">
+
+<h3>
+
+Bike Details
+
+</h3>
+
+<table
+class="invoice-table">
+
+<tr>
+
+<td>
+
+Bike Number
+
+</td>
+
+<td
+id="bikeNumber">
+
+-
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Bike Name
+
+</td>
+
+<td
+id="bikeName">
+
+-
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Bike Colour
+
+</td>
+
+<td
+id="bikeColour">
+
+-
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Bike Type
+
+</td>
+
+<td
+id="bikeType">
+
+-
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<!-- ==========================
+RENTAL DETAILS
+========================== -->
+
+<div
+class="invoice-section">
+
+<h3>
+
+Rental Details
+
+</h3>
+
+<table
+class="invoice-table">
+
+<tr>
+
+<td>
+
+OUT Time
+
+</td>
+
+<td
+id="outTime">
+
+-
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+IN Time
+
+</td>
+
+<td
+id="inTime">
+
+-
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Duration
+
+</td>
+
+<td
+id="duration">
+
+-
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Rental Type
+
+</td>
+
+<td
+id="rentalType">
+
+-
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<!-- ==========================
+CHARGES
+========================== -->
+
+<div
+class="invoice-section">
+
+<h3>
+
+Charges Summary
+
+</h3>
+
+<table
+class="invoice-table">
+
+<tr>
+
+<td>
+
+Rent
+
+</td>
+
+<td
+id="rentAmount">
+
+₹0
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Late Charges
+
+</td>
+
+<td
+id="lateCharges">
+
+₹0
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Advance
+
+</td>
+
+<td
+id="advanceAmount">
+
+₹0
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Balance
+
+</td>
+
+<td
+id="balanceAmount">
+
+₹0
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+<b>Total</b>
+
+</td>
+
+<td>
+
+<b
+id="totalAmount">
+
+₹0
+
+</b>
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<!-- ==========================
+CUSTOMER PHOTO & QR
+========================== -->
+
+<div
+class="invoice-section">
+
+<div
+style="
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:20px;
+flex-wrap:wrap;
+">
+
+<div>
+
+<h3>
+
+Customer Photo
+
+</h3>
+
+<img
+id="customerPhoto"
+src="assets/images/default-bike.jpg"
+style="
+width:150px;
+height:150px;
+object-fit:cover;
+border-radius:12px;
+border:1px solid #ccc;
+">
+
+</div>
+
+<div>
+
+<h3>
+
+QR Code
+
+</h3>
+
+<canvas
+id="invoiceQR">
+
+</canvas>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+TERMS & CONDITIONS
+========================== -->
+
+<div
+class="invoice-section">
+
+<h3>
+
+Terms & Conditions
+
+</h3>
+
+<ol>
+
+<li>Age 18+ Mandatory</li>
+
+<li>Valid Driving License Required</li>
+
+<li>Helmet Mandatory</li>
+
+<li>No Rash Driving</li>
+
+<li>No Drinking and Driving</li>
+
+<li>Late Charge ₹100/hour</li>
+
+<li>Only Registered Rider Allowed</li>
+
+<li>24 Hours Includes 150 KM</li>
+
+<li>Extra ₹3/km</li>
+
+<li>Customer Responsible For Damage</li>
+
+<li>Fuel Responsibility Customer</li>
+
+<li>Tirumala Rules Apply</li>
+
+<li>No Triple Riding</li>
+
+</ol>
+
+</div>
+
+<!-- ==========================
+SIGNATURES
+========================== -->
+
+<div
+class="invoice-signatures">
+
+<div>
+
+<br><br><br>
+
+____________________
+
+<br>
+
+Customer Signature
+
+</div>
+
+<div>
+
+<br><br><br>
+
+____________________
+
+<br>
+
+Owner Signature
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+ACTION BUTTONS
+========================== -->
+
+<br>
+
+<div
+class="page-container">
+
+<div
+class="stats-grid action-buttons">
+
+<button
+id="printInvoiceBtn"
+class="primary-btn">
+
+🖨 Print Invoice
+
+</button>
+
+<button
+id="downloadPdfBtn"
+class="primary-btn">
+
+📄 Download PDF
+
+</button>
+
+<button
+id="shareWhatsAppBtn"
+class="primary-btn">
+
+💬 WhatsApp Share
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ==========================
+BACKGROUND MUSIC
+========================== -->
+
+<audio
+id="backgroundMusic"
+loop>
+
+<source
+src="assets/music/background.mp3"
+type="audio/mpeg">
+
+</audio>
+
+<!-- ==========================
+DEVELOPER FOOTER
+========================== -->
+
+<footer>
+
+<div
+id="developerFooter"
+class="developer-footer">
+
+DVM Chowdary
+
+</div>
+
+</footer>
+
+<!-- ==========================
+DEVELOPER MODAL
+========================== -->
+
+<div
+id="developerModal"
+class="modal">
+
+<div
+class="modal-card glass-card">
+
+<button
+id="closeDeveloperModal"
+class="close-btn">
+
+✕
+
+</button>
+
+<div
+class="profile-section">
+
+<img
+src="assets/images/dvm-profile.jpg"
+alt="Developer"
+class="developer-image">
+
+<h2>
+
+Manikanta Dondapati
+
+</h2>
+
+<p>
+
+Senior Consultant Developer
+
+</p>
+
+<br>
+
+<a
+href="tel:8333033390"
+class="primary-btn">
+
+📞 Call
+
+</a>
+
+<br><br>
+
+<a
+href="https://wa.me/918333033390"
+target="_blank"
+class="primary-btn">
+
+💬 WhatsApp
+
+</a>
+
+<br><br>
+
+<a
+href="mailto:dondapatimanikanta@yahoo.com"
+class="primary-btn">
+
+✉ Email
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+VERSION LABEL
+========================== -->
+
+<div
+class="app-version">
+
+Version 1.0.0
+
+</div>
+
+<!-- ==========================
+PDF LIBRARY
+========================== -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<!-- ==========================
+CORE SCRIPTS
+========================== -->
+
+<script src="js/db.js"></script>
+
+<script src="js/auth.js"></script>
+
+<script src="js/app.js"></script>
+
+<script src="js/invoice.js"></script>
+
+<!-- ==========================
+SERVICE WORKER
+========================== -->
+
+<script>
+
+if(
+"serviceWorker" in navigator
+){
+
+window.addEventListener(
+"load",
+()=>{
+
+navigator.serviceWorker
+.register(
+"./service-worker.js"
+)
+.then(()=>{
+
+console.log(
+"Invoice Page SW Registered"
+);
+
+})
+.catch(error=>{
+
+console.error(
+error
+);
+
+});
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>

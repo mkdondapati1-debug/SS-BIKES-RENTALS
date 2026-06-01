@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+
+Dashboard |
+SS BIKES RENTALS
+
+</title>
+
+<link
+rel="stylesheet"
+href="css/style.css">
+
+<link
+rel="manifest"
+href="manifest.json">
+
+</head>
+
+<body>
+
+<div class="background-overlay"></div>
+
+<!-- ==========================
+NAVBAR
+========================== -->
+
+<nav class="navbar glass-card">
+
+<div class="logo">
+
+SS BIKES RENTALS
+
+</div>
+
+<ul>
+
+<li>
+<a
+href="dashboard.html"
+class="active">
+Dashboard
+</a>
+</li>
+
+<li>
+<a
+href="booking.html">
+Booking
+</a>
+</li>
+
+<li>
+<a
+href="bikes.html">
+Bikes
+</a>
+</li>
+
+<li>
+<a
+href="customers.html">
+Customers
+</a>
+</li>
+
+<li>
+<a
+href="invoice-search.html">
+Invoices
+</a>
+</li>
+
+<li>
+<a
+href="earnings.html">
+Earnings
+</a>
+</li>
+
+<li>
+<a
+href="alerts.html">
+
+Alerts
+
+<span
+id="alertBadge"
+class="alert-badge">
+
+0
+
+</span>
+
+</a>
+</li>
+
+<li>
+<a
+href="blacklist.html">
+Blacklist
+</a>
+</li>
+
+<li>
+<a
+href="settings.html">
+Settings
+</a>
+</li>
+
+</ul>
+
+<button
+id="logoutBtn"
+class="secondary-btn">
+
+Logout
+
+</button>
+
+</nav>
+
+<!-- ==========================
+PAGE CONTAINER
+========================== -->
+
+<div class="page-container">
+
+<h1>
+
+Dashboard Overview
+
+</h1>
+
+<br>
+
+<!-- ==========================
+DASHBOARD CARDS
+========================== -->
+
+<div
+class="dashboard-grid">
+
+<div
+class="dashboard-card glass-card">
+
+<h3>
+
+Today's Bookings
+
+</h3>
+
+<h1
+id="todayBookings">
+
+0
+
+</h1>
+
+</div>
+
+<div
+class="dashboard-card glass-card">
+
+<h3>
+
+Today's Earnings
+
+</h3>
+
+<h1
+id="todayEarnings">
+
+₹0
+
+</h1>
+
+</div>
+
+<div
+class="dashboard-card glass-card">
+
+<h3>
+
+Running Bikes
+
+</h3>
+
+<h1
+id="runningBikes">
+
+0
+
+</h1>
+
+</div>
+
+<div
+class="dashboard-card glass-card">
+
+<h3>
+
+Available Bikes
+
+</h3>
+
+<h1
+id="availableBikes">
+
+0
+
+</h1>
+
+</div>
+
+<div
+class="dashboard-card glass-card">
+
+<h3>
+
+Booked Bikes
+
+</h3>
+
+<h1
+id="bookedBikes">
+
+0
+
+</h1>
+
+</div>
+
+<div
+class="dashboard-card glass-card">
+
+<h3>
+
+Late Returns
+
+</h3>
+
+<h1
+id="lateReturns">
+
+0
+
+</h1>
+
+</div>
+
+<div
+class="dashboard-card glass-card">
+
+<h3>
+
+Total Customers
+
+</h3>
+
+<h1
+id="totalCustomers">
+
+0
+
+</h1>
+
+</div>
+
+<div
+class="dashboard-card glass-card">
+
+<h3>
+
+Total Bikes
+
+</h3>
+
+<h1
+id="totalBikes">
+
+0
+
+</h1>
+
+</div>
+
+</div>
+
+<!-- ==========================
+CHARTS SECTION
+========================== -->
+
+<div class="stats-grid">
+
+<div class="chart-box glass-card">
+
+<h3>
+
+Daily Earnings Chart
+
+</h3>
+
+<canvas
+id="dailyChart">
+
+</canvas>
+
+</div>
+
+<div class="chart-box glass-card">
+
+<h3>
+
+Weekly Earnings Chart
+
+</h3>
+
+<canvas
+id="weeklyChart">
+
+</canvas>
+
+</div>
+
+</div>
+
+<div
+class="chart-box glass-card">
+
+<h3>
+
+Monthly Earnings Chart
+
+</h3>
+
+<canvas
+id="monthlyChart">
+
+</canvas>
+
+</div>
+
+<!-- ==========================
+ACTIVE RENTALS
+========================== -->
+
+<br>
+
+<div
+class="glass-card running-rentals">
+
+<h2>
+
+Active Rentals
+
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+Customer
+</th>
+
+<th>
+Bike
+</th>
+
+<th>
+OUT Time
+</th>
+
+<th>
+Duration
+</th>
+
+<th>
+Status
+</th>
+
+<th>
+Action
+</th>
+
+</tr>
+
+</thead>
+
+<tbody
+id="activeRentalsTable">
+
+<tr>
+
+<td
+colspan="6">
+
+No Active Rentals
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- ==========================
+RECENT BOOKINGS
+========================== -->
+
+<br>
+
+<div
+class="glass-card running-rentals">
+
+<h2>
+
+Recent Bookings
+
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+Customer
+</th>
+
+<th>
+Bike
+</th>
+
+<th>
+Date
+</th>
+
+<th>
+Amount
+</th>
+
+<th>
+Status
+</th>
+
+</tr>
+
+</thead>
+
+<tbody
+id="recentBookingsTable">
+
+<tr>
+
+<td
+colspan="5">
+
+No Records Found
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- ==========================
+QUICK ACTIONS
+========================== -->
+
+<br>
+
+<div
+class="stats-grid">
+
+<div
+class="glass-card card">
+
+<h3>
+
+New Booking
+
+</h3>
+
+<br>
+
+<a
+href="booking.html"
+class="primary-btn">
+
+Create Booking
+
+</a>
+
+</div>
+
+<div
+class="glass-card card">
+
+<h3>
+
+Add Bike
+
+</h3>
+
+<br>
+
+<a
+href="bikes.html"
+class="primary-btn">
+
+Add Bike
+
+</a>
+
+</div>
+
+<div
+class="glass-card card">
+
+<h3>
+
+View Earnings
+
+</h3>
+
+<br>
+
+<a
+href="earnings.html"
+class="primary-btn">
+
+Open Earnings
+
+</a>
+
+</div>
+
+<div
+class="glass-card card">
+
+<h3>
+
+Settings
+
+</h3>
+
+<br>
+
+<a
+href="settings.html"
+class="primary-btn">
+
+Open Settings
+
+</a>
+
+</div>
+
+</div>
+
+<!-- ==========================
+BACKGROUND MUSIC
+========================== -->
+
+<audio
+id="backgroundMusic"
+loop>
+
+<source
+src="assets/music/background.mp3"
+type="audio/mpeg">
+
+</audio>
+
+<!-- ==========================
+DEVELOPER FOOTER
+========================== -->
+
+<footer>
+
+<div
+id="developerFooter"
+class="developer-footer">
+
+DVM Chowdary
+
+</div>
+
+</footer>
+
+<!-- ==========================
+DEVELOPER POPUP
+========================== -->
+
+<div
+id="developerModal"
+class="modal">
+
+<div
+class="modal-card glass-card">
+
+<button
+id="closeDeveloperModal"
+class="close-btn">
+
+✕
+
+</button>
+
+<div
+class="profile-section">
+
+<img
+src="assets/images/dvm-profile.jpg"
+class="developer-image"
+alt="Developer">
+
+<h2>
+
+Manikanta Dondapati
+
+</h2>
+
+<p>
+
+Senior Consultant Developer
+
+</p>
+
+<br>
+
+<a
+href="tel:8333033390"
+class="primary-btn">
+
+Call
+
+</a>
+
+<br><br>
+
+<a
+href="https://wa.me/918333033390"
+target="_blank"
+class="primary-btn">
+
+WhatsApp
+
+</a>
+
+<br><br>
+
+<a
+href="mailto:dondapatimanikanta@yahoo.com"
+class="primary-btn">
+
+Email
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+VERSION LABEL
+========================== -->
+
+<div
+class="app-version">
+
+Version 1.0.0
+
+</div>
+
+<!-- ==========================
+CHART.JS
+========================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- ==========================
+CORE SCRIPTS
+========================== -->
+
+<script src="js/db.js"></script>
+
+<script src="js/auth.js"></script>
+
+<script src="js/app.js"></script>
+
+<script src="js/dashboard.js"></script>
+
+<!-- ==========================
+PWA REGISTER
+========================== -->
+
+<script>
+
+if(
+"serviceWorker" in navigator
+){
+
+window.addEventListener(
+"load",
+()=>{
+
+navigator.serviceWorker
+.register(
+"./service-worker.js"
+)
+.then(()=>{
+
+console.log(
+"Dashboard SW Registered"
+);
+
+})
+.catch(err=>{
+
+console.error(err);
+
+});
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>

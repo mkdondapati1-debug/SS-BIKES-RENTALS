@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<meta
+name="theme-color"
+content="#0f172a">
+
+<title>
+SS BIKES RENTALS
+</title>
+
+<link
+rel="manifest"
+href="manifest.json">
+
+<link
+rel="stylesheet"
+href="css/style.css">
+
+<link
+rel="icon"
+href="assets/icons/icon-192.png">
+
+</head>
+
+<body>
+
+<!-- ==========================
+BACKGROUND OVERLAY
+========================== -->
+
+<div class="background-overlay"></div>
+
+<!-- ==========================
+INSTALL APP BUTTON
+========================== -->
+
+<button
+id="installBtn"
+class="install-btn hidden">
+
+Install App
+
+</button>
+
+<!-- ==========================
+TOP BAR
+========================== -->
+
+<header class="top-header">
+
+<div class="brand-area">
+
+<h1>
+
+SS BIKES RENTALS
+
+</h1>
+
+<p>
+
+Professional Bike Rental
+Management System
+
+</p>
+
+</div>
+
+<div class="header-actions">
+
+<button
+id="themeToggle"
+class="icon-btn">
+
+🌙
+
+</button>
+
+<button
+id="musicToggle"
+class="icon-btn">
+
+🔊
+
+</button>
+
+</div>
+
+</header>
+
+<!-- ==========================
+LOGIN CONTAINER
+========================== -->
+
+<main class="login-wrapper">
+
+<div class="glass-card login-card">
+
+<div class="login-logo">
+
+<img
+src="assets/icons/icon-192.png"
+alt="SS Bikes">
+
+</div>
+
+<h2>
+
+Welcome Back
+
+</h2>
+
+<p class="subtitle">
+
+Login to continue
+
+</p>
+
+<form
+id="loginForm">
+
+<!-- Username -->
+
+<div class="input-group">
+
+<label>
+
+Username
+
+</label>
+
+<input
+type="text"
+id="username"
+placeholder="Enter Username"
+required>
+
+</div>
+
+<!-- Password -->
+
+<div class="input-group">
+
+<label>
+
+Password
+
+</label>
+
+<div class="password-box">
+
+<input
+type="password"
+id="password"
+placeholder="Enter Password"
+required>
+
+<button
+type="button"
+id="showPassword">
+
+👁
+
+</button>
+
+</div>
+
+</div>
+
+<!-- Remember -->
+
+<div class="remember-row">
+
+<label>
+
+<input
+type="checkbox"
+id="rememberMe">
+
+Remember Me
+
+</label>
+
+<a
+href="#"
+id="forgotPassword">
+
+Forgot Password?
+
+</a>
+
+</div>
+
+<!-- Login -->
+
+<button
+type="submit"
+class="primary-btn">
+
+LOGIN
+
+</button>
+
+</form>
+
+<!-- Login Status -->
+
+<div
+id="loginStatus"
+class="login-status">
+
+</div>
+
+</div>
+
+</main>
+
+<!-- ==========================
+BACKGROUND MUSIC
+========================== -->
+
+<audio
+id="backgroundMusic"
+loop>
+
+<source
+src="assets/music/background.mp3"
+type="audio/mpeg">
+
+</audio>
+
+<!-- ==========================
+DEVELOPER FOOTER
+========================== -->
+
+<footer>
+
+<div
+id="developerFooter"
+class="developer-footer">
+
+DVM Chowdary
+
+</div>
+
+</footer>
+
+<!-- ==========================
+DEVELOPER PROFILE MODAL
+========================== -->
+
+<div
+id="developerModal"
+class="modal">
+
+<div class="modal-card glass-card">
+
+<button
+id="closeDeveloperModal"
+class="close-btn">
+
+✕
+
+</button>
+
+<div class="profile-section">
+
+<img
+src="assets/images/dvm-profile.jpg"
+alt="Developer"
+class="developer-image">
+
+<h2>
+
+Manikanta Dondapati
+
+</h2>
+
+<p>
+
+Senior Consultant Developer
+
+</p>
+
+</div>
+
+<div class="developer-contact">
+
+<a
+href="tel:8333033390"
+class="contact-btn">
+
+📞 Call
+
+</a>
+
+<a
+href="https://wa.me/918333033390"
+target="_blank"
+class="contact-btn">
+
+💬 WhatsApp
+
+</a>
+
+<a
+href="mailto:dondapatimanikanta@yahoo.com"
+class="contact-btn">
+
+✉ Email
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+PASSWORD CHANGE MODAL
+========================== -->
+
+<div
+id="passwordModal"
+class="modal">
+
+<div class="modal-card glass-card">
+
+<button
+id="closePasswordModal"
+class="close-btn">
+
+✕
+
+</button>
+
+<h2>
+
+Change Password
+
+</h2>
+
+<form
+id="changePasswordForm">
+
+<div class="input-group">
+
+<label>
+
+Current Password
+
+</label>
+
+<input
+type="password"
+id="currentPassword">
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+New Password
+
+</label>
+
+<input
+type="password"
+id="newPassword">
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Confirm Password
+
+</label>
+
+<input
+type="password"
+id="confirmPassword">
+
+</div>
+
+<button
+type="submit"
+class="primary-btn">
+
+Update Password
+
+</button>
+
+</form>
+
+<div
+id="passwordStatus">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+LOGIN ACTIVITY MODAL
+========================== -->
+
+<div
+id="activityModal"
+class="modal">
+
+<div class="modal-card glass-card">
+
+<button
+id="closeActivityModal"
+class="close-btn">
+
+✕
+
+</button>
+
+<h2>
+
+Login Activity
+
+</h2>
+
+<div
+id="activityContainer">
+
+No Activity
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+LOADING OVERLAY
+========================== -->
+
+<div
+id="loadingOverlay"
+class="loading-overlay hidden">
+
+<div class="loader"></div>
+
+<p>
+
+Authenticating...
+
+</p>
+
+</div>
+
+<!-- ==========================
+SYSTEM NOTIFICATIONS
+========================== -->
+
+<div
+id="notificationContainer">
+
+</div>
+
+<!-- ==========================
+PWA INSTALL POPUP
+========================== -->
+
+<div
+id="installPopup"
+class="install-popup hidden">
+
+<div class="glass-card install-card">
+
+<h3>
+
+Install SS BIKES RENTALS
+
+</h3>
+
+<p>
+
+Install this app for
+offline access and
+better performance.
+
+</p>
+
+<div class="install-actions">
+
+<button
+id="installNowBtn"
+class="primary-btn">
+
+Install
+
+</button>
+
+<button
+id="dismissInstallBtn"
+class="secondary-btn">
+
+Later
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+APP VERSION
+========================== -->
+
+<div
+class="app-version">
+
+Version 1.0.0
+
+</div>
+
+<!-- ==========================
+SCRIPT REFERENCES
+========================== -->
+
+<script src="js/db.js"></script>
+
+<script src="js/auth.js"></script>
+
+<script src="js/app.js"></script>
+
+<!-- ==========================
+PWA REGISTRATION
+========================== -->
+
+<script>
+
+if(
+"serviceWorker" in navigator
+){
+
+window.addEventListener(
+"load",
+()=>{
+
+navigator.serviceWorker
+.register(
+"./service-worker.js"
+)
+.then(()=>{
+
+console.log(
+"Service Worker Registered"
+);
+
+})
+.catch(error=>{
+
+console.error(
+error
+);
+
+});
+
+});
+
+}
+
+</script>
+
+<!-- ==========================
+AUTO THEME LOADER
+========================== -->
+
+<script>
+
+const savedTheme =
+localStorage.getItem(
+"theme"
+);
+
+if(savedTheme){
+
+document.documentElement
+.setAttribute(
+"data-theme",
+savedTheme
+);
+
+}
+
+</script>
+
+<!-- ==========================
+MUSIC STATE LOADER
+========================== -->
+
+<script>
+
+const music =
+document.getElementById(
+"backgroundMusic"
+);
+
+const musicState =
+localStorage.getItem(
+"musicState"
+);
+
+window.addEventListener(
+"DOMContentLoaded",
+()=>{
+
+if(
+musicState === "on"
+){
+
+music.volume = 0.8;
+
+music.play()
+.catch(()=>{});
+
+}
+
+});
+
+</script>
+
+<!-- ==========================
+AUTO LOGIN CHECK
+========================== -->
+
+<script>
+
+window.addEventListener(
+"DOMContentLoaded",
+()=>{
+
+const session =
+localStorage.getItem(
+"loggedIn"
+);
+
+if(
+session === "true"
+){
+
+window.location.href =
+"dashboard.html";
+
+}
+
+});
+
+</script>
+
+<!-- ==========================
+REMEMBER USERNAME
+========================== -->
+
+<script>
+
+window.addEventListener(
+"DOMContentLoaded",
+()=>{
+
+const rememberedUser =
+localStorage.getItem(
+"rememberedUser"
+);
+
+if(
+rememberedUser
+){
+
+document.getElementById(
+"username"
+).value =
+rememberedUser;
+
+document.getElementById(
+"rememberMe"
+).checked =
+true;
+
+}
+
+});
+
+</script>
+
+<!-- ==========================
+DEFERRED INSTALL PROMPT
+========================== -->
+
+<script>
+
+let deferredPrompt;
+
+window.addEventListener(
+"beforeinstallprompt",
+(e)=>{
+
+e.preventDefault();
+
+deferredPrompt = e;
+
+document
+.getElementById(
+"installBtn"
+)
+.classList.remove(
+"hidden"
+);
+
+document
+.getElementById(
+"installPopup"
+)
+.classList.remove(
+"hidden"
+);
+
+});
+
+</script>
+
+<!-- ==========================
+APP STARTUP
+========================== -->
+
+<script>
+
+console.log(
+
+"SS BIKES RENTALS"
+
+);
+
+console.log(
+
+"Production Build"
+
+);
+
+console.log(
+
+"GitHub Pages Ready"
+
+);
+
+</script>
+
+</body>
+
+</html>

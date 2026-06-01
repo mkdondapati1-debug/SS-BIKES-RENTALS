@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+
+Alerts |
+SS BIKES RENTALS
+
+</title>
+
+<link
+rel="stylesheet"
+href="css/style.css">
+
+<link
+rel="manifest"
+href="manifest.json">
+
+</head>
+
+<body>
+
+<div class="background-overlay"></div>
+
+<!-- ==========================
+NAVBAR
+========================== -->
+
+<nav class="navbar glass-card">
+
+<div class="logo">
+
+SS BIKES RENTALS
+
+</div>
+
+<ul>
+
+<li>
+<a href="dashboard.html">
+Dashboard
+</a>
+</li>
+
+<li>
+<a href="booking.html">
+Booking
+</a>
+</li>
+
+<li>
+<a href="bikes.html">
+Bikes
+</a>
+</li>
+
+<li>
+<a href="customers.html">
+Customers
+</a>
+</li>
+
+<li>
+<a href="invoice-search.html">
+Invoices
+</a>
+</li>
+
+<li>
+<a href="earnings.html">
+Earnings
+</a>
+</li>
+
+<li>
+<a
+href="alerts.html"
+class="active">
+
+Alerts
+
+<span
+id="alertBadge"
+class="alert-badge">
+
+0
+
+</span>
+
+</a>
+</li>
+
+<li>
+<a href="blacklist.html">
+Blacklist
+</a>
+</li>
+
+<li>
+<a href="settings.html">
+Settings
+</a>
+</li>
+
+</ul>
+
+<button
+id="logoutBtn"
+class="secondary-btn">
+
+Logout
+
+</button>
+
+</nav>
+
+<!-- ==========================
+PAGE CONTAINER
+========================== -->
+
+<div class="page-container">
+
+<h1>
+
+Alert Center
+
+</h1>
+
+<br>
+
+<!-- ==========================
+SUMMARY CARDS
+========================== -->
+
+<div class="stats-grid">
+
+<div
+class="glass-card card flashing-card">
+
+<h3>
+
+Overdue Rentals
+
+</h3>
+
+<h1
+id="overdueCount">
+
+0
+
+</h1>
+
+</div>
+
+<div
+class="glass-card card">
+
+<h3>
+
+Due Soon
+
+</h3>
+
+<h1
+id="dueSoonCount">
+
+0
+
+</h1>
+
+</div>
+
+<div
+class="glass-card card">
+
+<h3>
+
+Late Returns
+
+</h3>
+
+<h1
+id="lateReturnCount">
+
+0
+
+</h1>
+
+</div>
+
+<div
+class="glass-card card">
+
+<h3>
+
+Total Alerts
+
+</h3>
+
+<h1
+id="totalAlerts">
+
+0
+
+</h1>
+
+</div>
+
+</div>
+
+<!-- ==========================
+ALERT SOUND
+========================== -->
+
+<audio
+id="alertSound">
+
+<source
+src="assets/music/alert.mp3"
+type="audio/mpeg">
+
+</audio>
+
+<!-- ==========================
+OVERDUE RENTALS
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+Overdue Rentals
+
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+Customer
+</th>
+
+<th>
+Mobile
+</th>
+
+<th>
+Bike
+</th>
+
+<th>
+OUT Time
+</th>
+
+<th>
+Delay
+</th>
+
+<th>
+Action
+</th>
+
+</tr>
+
+</thead>
+
+<tbody
+id="overdueTableBody">
+
+<tr>
+
+<td colspan="6">
+
+No Overdue Rentals
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- ==========================
+DUE SOON ALERTS
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+Due Soon Rentals
+
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+Customer
+</th>
+
+<th>
+Mobile
+</th>
+
+<th>
+Bike
+</th>
+
+<th>
+OUT Time
+</th>
+
+<th>
+Remaining
+</th>
+
+<th>
+Action
+</th>
+
+</tr>
+
+</thead>
+
+<tbody
+id="dueSoonTableBody">
+
+<tr>
+
+<td colspan="6">
+
+No Due Soon Rentals
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- ==========================
+WHATSAPP REMINDER PANEL
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+Reminder Actions
+
+</h2>
+
+<div
+class="stats-grid">
+
+<button
+id="sendAllRemindersBtn"
+class="primary-btn">
+
+💬 Send All Overdue Reminders
+
+</button>
+
+<button
+id="playAlertBtn"
+class="primary-btn">
+
+🔔 Play Alert Sound
+
+</button>
+
+<button
+id="refreshAlertsBtn"
+class="primary-btn">
+
+🔄 Refresh Alerts
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ==========================
+ALERT HISTORY
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+Alert History
+
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+Date
+</th>
+
+<th>
+Customer
+</th>
+
+<th>
+Bike
+</th>
+
+<th>
+Alert Type
+</th>
+
+<th>
+Status
+</th>
+
+</tr>
+
+</thead>
+
+<tbody
+id="alertHistoryTable">
+
+<tr>
+
+<td colspan="5">
+
+No Alert History
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- ==========================
+LIVE NOTIFICATION PANEL
+========================== -->
+
+<div
+class="glass-card bike-form">
+
+<h2>
+
+Live Notification Panel
+
+</h2>
+
+<div
+id="notificationPanel">
+
+<div
+class="history-card">
+
+System Monitoring Active...
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+ALERT ACTION MODAL
+========================== -->
+
+<div
+id="alertModal"
+class="modal">
+
+<div
+class="modal-card glass-card">
+
+<button
+id="closeAlertModal"
+class="close-btn">
+
+✕
+
+</button>
+
+<h2>
+
+Rental Alert Actions
+
+</h2>
+
+<br>
+
+<button
+id="sendReminderBtn"
+class="primary-btn">
+
+💬 Send Reminder
+
+</button>
+
+<br><br>
+
+<button
+id="viewBookingBtn"
+class="primary-btn">
+
+📋 View Booking
+
+</button>
+
+<br><br>
+
+<button
+id="markResolvedBtn"
+class="primary-btn">
+
+✅ Mark Resolved
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ==========================
+BACKGROUND MUSIC
+========================== -->
+
+<audio
+id="backgroundMusic"
+loop>
+
+<source
+src="assets/music/background.mp3"
+type="audio/mpeg">
+
+</audio>
+
+<!-- ==========================
+DEVELOPER FOOTER
+========================== -->
+
+<footer>
+
+<div
+id="developerFooter"
+class="developer-footer">
+
+DVM Chowdary
+
+</div>
+
+</footer>
+
+<!-- ==========================
+DEVELOPER MODAL
+========================== -->
+
+<div
+id="developerModal"
+class="modal">
+
+<div
+class="modal-card glass-card">
+
+<button
+id="closeDeveloperModal"
+class="close-btn">
+
+✕
+
+</button>
+
+<div
+class="profile-section">
+
+<img
+src="assets/images/dvm-profile.jpg"
+alt="Developer"
+class="developer-image">
+
+<h2>
+
+Manikanta Dondapati
+
+</h2>
+
+<p>
+
+Senior Consultant Developer
+
+</p>
+
+<br>
+
+<a
+href="tel:8333033390"
+class="primary-btn">
+
+📞 Call
+
+</a>
+
+<br><br>
+
+<a
+href="https://wa.me/918333033390"
+target="_blank"
+class="primary-btn">
+
+💬 WhatsApp
+
+</a>
+
+<br><br>
+
+<a
+href="mailto:dondapatimanikanta@yahoo.com"
+class="primary-btn">
+
+✉ Email
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+VERSION LABEL
+========================== -->
+
+<div
+class="app-version">
+
+Version 1.0.0
+
+</div>
+
+<!-- ==========================
+CORE SCRIPTS
+========================== -->
+
+<script src="js/db.js"></script>
+
+<script src="js/auth.js"></script>
+
+<script src="js/app.js"></script>
+
+<script src="js/alerts.js"></script>
+
+<!-- ==========================
+SERVICE WORKER
+========================== -->
+
+<script>
+
+if(
+"serviceWorker" in navigator
+){
+
+window.addEventListener(
+"load",
+()=>{
+
+navigator.serviceWorker
+.register(
+"./service-worker.js"
+)
+.then(()=>{
+
+console.log(
+"Alerts Page SW Registered"
+);
+
+})
+.catch(error=>{
+
+console.error(
+error
+);
+
+});
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>
